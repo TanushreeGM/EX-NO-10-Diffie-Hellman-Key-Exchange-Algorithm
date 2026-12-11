@@ -19,10 +19,35 @@ To Implement Diffie Hellman Key Exchange Algorithm
 5. Security: The difficulty of computing discrete logarithms ensures that the shared key remains secure even if public values are intercepted.
 
 ## Program:
-
+```
+#include <stdio.h>
+int main()
+{
+int p = 23, g = 5;
+int a = 6, b = 15;
+int A = 1, B = 1;
+int key1 = 1, key2 = 1;
+// Calculate public keys
+for(int i = 0; i < a; i++)
+A=(A*g) %p;
+for(int i = 0; i < b; i++)
+B =(B *g)%p;
+printf("Alice's Public Key: %d\n", A);
+printf("Bob's Public Key: %d\n", B);
+// Calculate shared secret keys
+for(int i = 0; i < a; i++)
+key1 = (key1 * B) % p;
+for(int i = 0; i < b; i++)
+key2 = (key2 * A) % p;
+printf("Alice's Shared Key: %d\n", key1);
+printf("Bob's Shared Key: %d\n", key2);
+return 0;
+}
+```
 
 
 ## Output:
+<img width="123" height="59" alt="image" src="https://github.com/user-attachments/assets/7717b511-03d3-49db-98f4-5a5c3f0a78c9" />
 
 
 
